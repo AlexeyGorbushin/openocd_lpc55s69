@@ -304,6 +304,34 @@ libraries that OpenOCD depends on. Alternatively, you can specify
 
 For a more or less complete script that does all this for you, see `contrib/cross-build.sh`.
 
+### Configure to support J-link
+
+```sh
+./bootstrap
+./configure --enable-jlink=yes --enable-internal-libjaylink
+```
+
+### Flash the NXP LPC 55S69
+
+```sh
+init
+lpc55xx_start_debug_session
+
+halt
+
+flash write_image erase /path/to/firmware.elf
+or
+flash write_image erase /path/to/firmware.hex
+
+flash verify_image /path/to/firmware.elf
+or
+flash verify_image /path/to/firmware.hex
+```
+
+# Step 5: Reset and run
+reset run
+shutdown
+
 ### Parallel Port Dongles
 
 If you want to access the parallel port using the PPDEV interface you
