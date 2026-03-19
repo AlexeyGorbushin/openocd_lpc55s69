@@ -7642,6 +7642,25 @@ lpc2900 secure_jtag 0
 @end deffn
 @end deffn
 
+@deffn {Flash Driver} {lpc55xx}
+This the flash driver using ROM API functions provided by NXP LPC55xx family
+MCUs.
+
+The @var{lpc55xx} driver defines one mandatory parameter, the address of the
+flash API ROM table. If 0 is passed the driver will try to auto-detect based on
+device ID.
+
+The MCU will appear unresponsive when the first flash sector doesn't contain
+valid firmware header (e.g. when the flash is blank), to attach to the target
+@code{lpc55xx_start_debug_session} procedure is offered by the target config.
+
+Sector protection is not implemented.
+
+@example
+flash bank $_FLASHNAME lpc55xx 0 0 0 0 0 0
+@end example
+@end deffn
+
 @deffn {Flash Driver} {mdr}
 This drivers handles the integrated NOR flash on Milandr Cortex-M
 based controllers. A known limitation is that the Info memory can't be
